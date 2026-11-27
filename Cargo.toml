@@ -1,0 +1,38 @@
+[package]
+name = "lightup"
+version = "0.1.0"
+edition = "2021"
+description = "Lithophan-Lampen-Generator: Zylinder, Sockelplatte, Adapterringe und Deckel-Lithophan als STL"
+license = "MIT"
+default-run = "lightup"
+
+[lib]
+name = "lightup"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lightup"
+path = "src/main.rs"
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe", "dep:rfd", "dep:glam"]
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "webp", "gif", "tiff"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"], optional = true }
+rfd = { version = "0.18", optional = true }
+glam = { version = "0.30", optional = true }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
